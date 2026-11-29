@@ -24,10 +24,10 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_<ID>/compare/<frame>.jpg)
+![so sánh](../../d14_2A202603170/compare/s02f45.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo cấu hình tune giảm `0%` công sửa so với cấu hình gốc trên cả 3 frame tập A.
+- Dự đoán ở mục 1 chưa được kiểm chứng đầy đủ: dù tôi dự đoán tăng `score_thr` sẽ giảm hộp thừa, kết quả gốc và sau tune đều có chi phí `0.0`; tức 0 box xóa, 0 box thêm và 0 box sửa trên từng frame. Điều này cho thấy nhãn tham chiếu tập A đang trùng với dự đoán gốc, nên không đủ bằng chứng để kết luận tăng `score_thr` đã cải thiện công sửa.
 
 ## 4. Tập B
 
@@ -35,10 +35,11 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d1
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 242 | 15 | 0 | 87.6 |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Loại box tốn công sửa nhất ở tập B: hộp thừa cần xóa. Cấu hình `best_config.json` tạo 411 hộp dự đoán so với 184 hộp GT; tổng 242 hộp thừa chiếm 72.6/87.6 đơn vị chi phí, còn 15 hộp sót làm phát sinh 15.0 đơn vị chi phí.
 
 ## 5. Giới hạn
 
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Chỉ 3 frame được dùng để tune và leave-one-out, nên cấu hình `best_config.json` có thể không ổn định khi áp dụng cho các frame ngoài tập A.
+- Chi phí chỉ tính theo công thức `0.3·xóa + 1.0·thêm + 0.5·sửa` và chưa phản ánh đúng thời gian thao tác thật, độ phức tạp của từng hộp hoặc thời gian kiểm tra.
